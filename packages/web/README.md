@@ -24,7 +24,7 @@ It sends nothing until someone submits feedback: no passive events, no cookies, 
 `/mlp.js` is always the latest release, so fixes reach your site without a deploy. Browsers and caches recheck it every 5 minutes. To control upgrades, pin a release and add Subresource Integrity. Each release is published once at `/v<version>/mlp.js` and never changes:
 
 ```html
-<script async src="https://cdn.mostlovedproduct.com/v0.1.0/mlp.js"
+<script async src="https://cdn.mostlovedproduct.com/v0.1.1/mlp.js"
   integrity="sha384-…" crossorigin="anonymous" data-key="mlp_pk_…"></script>
 ```
 

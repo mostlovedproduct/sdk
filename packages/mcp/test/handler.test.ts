@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createFeedbackHandler, type FeedbackOutcome } from "../src/index.js";
+import { version } from "../package.json";
 import { FAILURE_TEXT, REPORT_ID, SUCCESS_TEXT, VALID_ARGS, json, mockFetch, receipt, skKey } from "./helpers.js";
 
 function make<T = unknown>(over: Partial<Parameters<typeof createFeedbackHandler<T>>[0]> = {}, behavior?: Parameters<typeof mockFetch>[0]) {
@@ -25,7 +26,7 @@ describe("call: success and mapping", () => {
     expect(sent[0]!.url).toBe("https://in.mostlovedproduct.com/api/v1/mcp-feedback");
     expect(env.type).toBe("report");
     expect(env.options).toEqual({ follow_ups: { count: 0, dynamic: false } });
-    expect(env.sdk).toEqual({ name: "@mostlovedproduct/mcp", version: "0.1.0" });
+    expect(env.sdk).toEqual({ name: "@mostlovedproduct/mcp", version });
     expect(env.report).toEqual({
       source: { kind: "agent", surface: "mcp", requested_by_user: true },
       kind: "broken",

@@ -1,6 +1,6 @@
 {
   "name": "@mostlovedproduct/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Feedback tool for MCP servers: definition (plain JSON Schema), handler, optional official-SDK adapter.",
   "keywords": [
     "mcp",
@@ -46,7 +46,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@mostlovedproduct/core": "0.1.0"
+    "@mostlovedproduct/core": "0.1.1"
   },
   "peerDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

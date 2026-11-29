@@ -356,6 +356,23 @@ function mount(host: FeedbackElement, root: ShadowRoot, c: FeedbackController, o
     }
   };
   applyHost();
+
+  // iOS Safari keeps the layout viewport full height while the keyboard is up, so a fixed
+  // bottom panel sits behind it. Track the visual viewport and lift and cap the panel to fit.
+  const vv = typeof visualViewport === "undefined" ? null : visualViewport;
+  const fit = () => {
+    if (!vv || !dialog.open) return;
+    const kb = vv.scale > 1.01 ? 0 : Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
+    const set = (k: string, v: string) => (kb ? w.style.setProperty(k, v) : w.style.removeProperty(k));
+    set("--_kb", kb + "px");
+    set("--_vh", Math.round(vv.height) + "px");
+    set("--_sb", "0px");
+  };
+  if (vv) {
+    listen(vv, "resize", fit);
+    listen(vv, "scroll", fit);
+  }
+
   if ((th.scheme ?? "auto") === "auto") {
     // Re-read twice: hosts often transition their background, so the first read can be mid-fade.
     let t: ReturnType<typeof setTimeout> | undefined;
@@ -455,6 +472,7 @@ function mount(host: FeedbackElement, root: ShadowRoot, c: FeedbackController, o
           dialog.setAttribute("open", "");
         }
       }
+      fit();
       if (composing) later(ta);
     } else if (!isOpen && wasOpen) {
       clearTimeout(timer);
