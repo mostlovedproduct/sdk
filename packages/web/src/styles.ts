@@ -16,11 +16,11 @@ svg{flex:none;width:16px;height:16px}
 .t{inset-block:auto var(--_o);inset-inline:auto var(--_o);display:inline-flex;align-items:center;gap:calc(var(--_u)*2);height:40px;padding-block:0;padding-inline:calc(var(--_u)*3.5) calc(var(--_u)*4.5);border-radius:99px;font-weight:500;transition:transform .15s}
 .t:hover{transform:translateY(-1px)}
 .t.c{width:44px;height:44px;padding:0;justify-content:center}
-.d{margin:0;padding:0;width:min(384px,calc(100vw - 2*var(--_o)));max-width:none;max-height:calc(100dvh - 2*var(--_o) - 56px);overflow:auto;inset-block:auto calc(var(--_o) + 52px);inset-inline:auto var(--_o);border-radius:var(--_r)}
+.d{margin:0;padding:0;width:min(384px,calc(100vw - 2*var(--_o)));max-width:none;max-height:calc(var(--_vh,100dvh) - 2*var(--_o) - 56px);overflow:auto;inset-block:auto calc(var(--_o) + 52px + var(--_kb,0px));inset-inline:auto var(--_o);border-radius:var(--_r)}
 [data-pos^=t] .t{inset-block:var(--_o) auto}
 [data-pos^=t] .d{inset-block:calc(var(--_o) + 52px) auto}
 [data-pos$=s] :is(.t,.d){inset-inline:var(--_o) auto}
-[data-nt] .d{inset-block:auto var(--_o)}
+[data-nt] .d{inset-block:auto calc(var(--_o) + var(--_kb,0px))}
 [data-nt][data-pos^=t] .d{inset-block:var(--_o) auto}
 .d[open]{animation:in .18s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(6px) scale(.985)}}
@@ -70,7 +70,7 @@ textarea{min-height:108px;max-height:40vh;resize:vertical}
 .b{margin:calc(var(--_u)*.5) calc(var(--_u)*-4) calc(var(--_u)*-1.5);padding:calc(var(--_u)*2.5) calc(var(--_u)*4) 0;border-block-start:1px solid var(--_bd);color:var(--_m);font-size:.8em;text-align:center}
 .b a{color:inherit;text-decoration:none}
 .b a:hover{text-decoration:underline}
-@media (max-width:520px){.d{inset:auto 0 0;width:100%;max-height:88dvh;border-width:1px 0 0;border-radius:var(--_r) var(--_r) 0 0}.d[open]{animation:up .24s}.p{padding-block-end:calc(var(--_u)*4 + env(safe-area-inset-bottom,0px))}.k button{height:32px}textarea,.in{font-size:16px}}
+@media (max-width:520px){.d{inset:auto 0 var(--_kb,0px);width:100%;max-height:calc(var(--_vh,100dvh)*.88);border-width:1px 0 0;border-radius:var(--_r) var(--_r) 0 0}.d[open]{animation:up .24s}.p{padding-block-end:calc(var(--_u)*4 + var(--_sb,env(safe-area-inset-bottom,0px)))}.k button{height:32px}textarea,.in{font-size:16px}}
 @keyframes up{from{transform:translateY(40%);opacity:0}}
 @media (prefers-reduced-motion:reduce){.d[open],.spinner{animation:none}.t{transition:none;transform:none!important}}
 @media (forced-colors:active){.k [aria-pressed=true]{outline:2px solid}}`;

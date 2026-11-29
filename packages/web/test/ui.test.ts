@@ -286,6 +286,30 @@ describe("default UI", () => {
     expect($(".w")!.getAttribute("data-scheme")).toBe("dark");
   });
 
+  it("lifts the open panel above an on-screen keyboard (iOS visual viewport)", async () => {
+    const vv = Object.assign(new EventTarget(), { height: innerHeight, offsetTop: 0, scale: 1 });
+    vi.stubGlobal("visualViewport", vv);
+    try {
+      const { $ } = setup();
+      const root = $("[part=root]")!;
+      $<HTMLButtonElement>("[part=trigger]")!.click();
+      await tick();
+      expect(root.style.getPropertyValue("--_kb")).toBe("");
+      // Keyboard up: visible area shrinks by 300px and Safari scrolls it down by 40px.
+      Object.assign(vv, { height: innerHeight - 300, offsetTop: 40 });
+      vv.dispatchEvent(new Event("resize"));
+      expect(root.style.getPropertyValue("--_kb")).toBe("260px");
+      expect(root.style.getPropertyValue("--_vh")).toBe(`${innerHeight - 300}px`);
+      expect(root.style.getPropertyValue("--_sb")).toBe("0px");
+      // Pinch zoom is not a keyboard.
+      Object.assign(vv, { scale: 2 });
+      vv.dispatchEvent(new Event("resize"));
+      expect(root.style.getPropertyValue("--_kb")).toBe("");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("trigger position and compact mode", () => {
     const { $ } = setup({ trigger: { position: "top-left", compact: true, label: "Help us" } });
     expect($(".w")!.getAttribute("data-pos")).toBe("ts");

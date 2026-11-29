@@ -1,6 +1,6 @@
 {
   "name": "@mostlovedproduct/web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Web feedback widget for browsers, and a headless controller, from Most Loved Product.",
   "keywords": [
     "feedback",
@@ -48,7 +48,7 @@
     "demo": "tsup && node scripts/demo.mjs"
   },
   "dependencies": {
-    "@mostlovedproduct/core": "0.1.0"
+    "@mostlovedproduct/core": "0.1.1"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4",

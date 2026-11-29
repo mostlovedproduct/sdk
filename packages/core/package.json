@@ -1,6 +1,6 @@
 {
   "name": "@mostlovedproduct/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Feedback capture client and wire protocol.",
   "keywords": [
     "feedback",
